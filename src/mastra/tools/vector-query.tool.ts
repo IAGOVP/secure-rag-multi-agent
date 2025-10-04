@@ -1,6 +1,8 @@
 // Kilocode: Tool Approval
 // owner: team-data
-// justification: authorized vector queries with RoleService enforcement
+// justification: authorized vector queries with       const store = mastra!.getVector("pgVector");
+  
+      // Use environment variable or default for similarity thresholdrvice enforcement
 // allowedDomains:
 //  -
 // allowedDataPaths:
@@ -33,7 +35,7 @@ const toolCallCounters = new Map<string, number>();
 
 export const vectorQueryTool = createTool({
   id: "vector-query",
-  description: "Qdrant query with allowTags + classification filter from the runtime context",
+  description: "PgVector query with allowTags + classification filter from the runtime context",
   inputSchema: z.object({
     question: z.string(),
     topK: z.number()
@@ -91,13 +93,13 @@ export const vectorQueryTool = createTool({
 
       log.info(`[${requestId}] 🔧 VECTOR QUERY TOOL CALL #${currentCount}`, { context });
 
-      ValidationService.validateEnvironmentVariable("QDRANT_URL", process.env.QDRANT_URL);
+      ValidationService.validateEnvironmentVariable("DATABASE_URL", process.env.DATABASE_URL);
       ValidationService.validateMastraInstance(mastra);
 
-      const store = mastra!.getVector("qdrant");
+      const store = mastra!.getVector("pgVector");
       ValidationService.validateVectorStore(store);
 
-      const indexName: string = process.env.QDRANT_COLLECTION ?? "governed_rag";
+      const indexName = "governed_rag";
       const { question, topK = 8 } = context;
       // Use environment variable or default for similarity threshold
       const minSimilarity = parseFloat(process.env.VECTOR_SIMILARITY_THRESHOLD ?? '0.4');
