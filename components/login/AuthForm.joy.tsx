@@ -15,10 +15,18 @@ import {
 import { Visibility, VisibilityOff, Login, PersonAdd } from '@mui/icons-material';
 import Link from 'next/link';
 
+
+interface AuthFormData {
+    email: string;
+    password: string;
+    role?: string;
+}
+
 interface AuthFormProps {
     mode: 'login' | 'signup';
-    onSubmit: (data: { email: string; password: string; role?: string }) => Promise<void>;
+    onSubmit: (__data: AuthFormData) => Promise<void>;
 }
+
 
 const demoRoles = [
     { value: 'admin', label: 'Admin (All Access)' },
@@ -93,11 +101,8 @@ export function AuthForm({ mode, onSubmit }: AuthFormProps) {
                 )}
 
                 <Box>
-                    <form
-                        onSubmit={handleSubmit}
-                        // 2.5 * 8px (MUI spacing unit) = 20px gap to match original sx gap: 2.5
-                        style={{ display: 'flex', flexDirection: 'column', gap: 20 }}
-                    >
+                    <form onSubmit={handleSubmit}>
+                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2.5 }}>
                         <Box>
                             <Typography level="body-sm" sx={{ mb: 0.5, fontWeight: 600 }}>
                                 Email
@@ -157,9 +162,8 @@ export function AuthForm({ mode, onSubmit }: AuthFormProps) {
 
                         {!isSignup && (
                             <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
-                                <Link href="/forgot-password" passHref legacyBehavior>
+                                <Link href="/forgot-password">
                                     <Typography
-                                        component="a"
                                         level="body-sm"
                                         sx={{
                                             color: 'primary.500',
@@ -189,9 +193,8 @@ export function AuthForm({ mode, onSubmit }: AuthFormProps) {
                         <Box sx={{ textAlign: 'center', mt: 2 }}>
                             <Typography level="body-sm" sx={{ color: 'text.secondary' }}>
                                 {isSignup ? 'Already have an account?' : "Don't have an account?"}{' '}
-                                <Link href={isSignup ? '/login' : '/signup'} passHref legacyBehavior>
+                                <Link href={isSignup ? '/login' : '/signup'}>
                                     <Typography
-                                        component="a"
                                         level="body-sm"
                                         sx={{
                                             color: 'primary.500',
@@ -204,6 +207,7 @@ export function AuthForm({ mode, onSubmit }: AuthFormProps) {
                                     </Typography>
                                 </Link>
                             </Typography>
+                        </Box>
                         </Box>
                     </form>
                 </Box>
