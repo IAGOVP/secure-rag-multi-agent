@@ -18,10 +18,10 @@ import {
     ToneConsistencyMetric,
 } from '@mastra/evals/nlp'
 import { log } from '../config/logger'
-import { google } from '@ai-sdk/google'
 import { pgMemory } from '../config/pg-storage'
 import { googleAI } from '../config/google'
-
+import { GeminiLiveVoice } from "@mastra/voice-google-gemini-live";
+import { playAudio, getMicrophoneStream } from "@mastra/node-audio";
 // Define runtime context for this agent
 export interface ResearchAgentContext {
     userId?: string
@@ -103,4 +103,5 @@ Example:
     },
     memory: pgMemory,
 })
+
 export { researchOutputSchema }
