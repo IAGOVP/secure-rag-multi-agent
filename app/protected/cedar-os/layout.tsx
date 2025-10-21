@@ -16,7 +16,7 @@ import { CedarCopilot } from 'cedar-os'
  * - baseURL: Mastra server URL (default: http://localhost:4111)
  * - apiKey: JWT token for authentication
  * - chatPath: '/chat' - base endpoint (Cedar auto-appends /stream for streaming)
- * - resumePath: '' - This is the path to resume
+ * - resumePath: '/resume' - This is the path to resume
  * - voiceRoute: '' - Route for productRoadmapAgent voice.
  *
  * How it works:
@@ -39,8 +39,8 @@ export default function CedarLayout({ children }: { children: ReactNode }) {
                 // Removed apiKey since the chatWorkflow1 doesn't need JWT authentication
                 // apiKey: process.env.NEXT_PUBLIC_JWT_TOKEN ?? '', // #FIXME - Not needed for this workflow
                 chatPath: '/chat', // Cedar auto-appends /stream for streaming
-                //              resumePath: '',
-                //              voiceRoute: ''
+                resumePath: '/resume',
+                voiceRoute: ''
                 // Streaming is ENABLED BY DEFAULT
                 // Cedar will call: POST {baseURL}/chat/stream
                 // For non-streaming: POST {baseURL}/chat (fallback)
